@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NEONCORE | Gamer Sign-up</title>
+
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="./assets/images/favicon-32x32.png">
+    
+    <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+
+
+    <div class="brand">
+
+        <img src="./assets/images/logo.svg"
+            alt="NEONCORE logo"
+            class="logo">
+
+        <h1>// Join the nexus</h1>
+
+        <p>Initialize your NEONCORE identity</p>
+
+
+        <!-- Operator Readout -->
+
+        <div class="operator-readout">
+
+            <h2>Operator ID</h2>
+
+            <p class="count" id="ready-count" aria-live="polite">
+                [0]/5 ready
+            </p>
+
+            <p class="callsign" id="operator-callsign">
+                Unassigned
+            </p>
+
+            <ul>
+
+                <li>
+                    Callsign
+                    <span id="status-callsign">Pending</span>
+                </li>
+
+                <li>
+                    Email
+                    <span id="status-email">Pending</span>
+                </li>
+
+                <li>
+                    Password
+                    <span id="status-password">Pending</span>
+                </li>
+
+                <li>
+                    Confirm
+                    <span id="status-confirm">Pending</span>
+                </li>
+
+                <li>
+                    Terms
+                    <span id="status-terms">Pending</span>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="form">
+
+        <form id="signup" class="signup" action="#" method="POST" novalidate>
+
+            <p>New operator</p>
+
+            <p class="Desktop">All fields required</p>
+
+            <p class="Mobile">All required</p>
+
+            <!-- Form status announcement -->
+
+            <p id="form-status" role="status" aria-live="polite"></p>
+
+
+            <!-- Callsign -->
+
+            <label class="form-label" for="callsign">
+                Callsign
+            </label>
+
+            <input
+                id="callsign"
+                name="callsign"
+                type="text"
+                placeholder="e.g. Vortex_07"
+                minlength="3"
+                maxlength="21"
+                pattern="[A-Za-z0-9_-]+"
+                autocomplete="username"
+                required
+                aria-describedby="callsign-hint callsign-error"
+            >
+
+            <small id="callsign-hint">
+                3–20 characters: letters, numbers, _ or -
+            </small>
+
+            <p class="error" id="callsign-error" hidden>
+                Enter a valid callsign
+            </p>
+
+
+            <!-- Email -->
+
+            <label class="form-label" for="email">
+                Email
+            </label>
+
+            <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+                aria-describedby="email-error"
+            >
+
+            <p class="error" id="email-error" hidden>
+                Enter a valid email address
+            </p>
+
+
+            <!-- Password -->
+
+            <div class="password-field">
+
+                <label for="password">
+                    Password
+                </label>
+
+                <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    placeholder="At least 8 characters"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                    aria-describedby="password-error"
+                >
+
+                <button
+                    type="button"
+                    id="toggle-password"
+                    aria-label="Show password"
+                    aria-controls="password"
+                >
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+
+            </div>
+
+
+            <!-- Password Strength -->
+
+            <div class="strength" aria-label="Password strength">
+
+                <span>Weak</span>
+
+                <span>Fair</span>
+
+                <span>Good</span>
+
+                <span>Strong</span>
+
+            </div>
+
+            <p class="error" id="password-error" hidden>
+                Use at least 8 characters
+            </p>
+
+
+            <!-- Confirm Password -->
+
+            <div class="confirm-field">
+
+                <label class="form-label" for="confirm-password">
+                    Confirm Password
+                </label>
+
+                <input
+                    id="confirm-password"
+                    name="confirm-password"
+                    type="password"
+                    placeholder="Confirm your password"
+                    autocomplete="new-password"
+                    required
+                    aria-describedby="confirm-error"
+                >
+
+                <button
+                    type="button"
+                    id="toggle-confirm"
+                    aria-label="Show confirmation password"
+                    aria-controls="confirm-password"
+                >
+                    <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+
+            </div>
+
+            <p class="error" id="confirm-error" hidden>
+                Passwords don't match
+            </p>
+
+
+            <!-- Terms and Conditions -->
+
+            <div class="terms-field">
+
+                <label for="terms">
+
+                    <input
+                        id="terms"
+                        name="terms"
+                        type="checkbox"
+                        required
+                        aria-describedby="terms-error"
+                    >
+
+                    I accept the Terms and Privacy Policy.
+
+                </label>
+
+            </div>
+
+            <p class="error" id="terms-error" hidden>
+                Accept the terms to continue
+            </p>
+
+
+            <!-- Submit Button -->
+
+            <button
+                type="submit"
+                id="submit-button"
+            >
+                Initialize account
+            </button>
+
+
+            <!-- Loading State -->
+
+            <p id="loading" hidden aria-live="polite">
+                Transmitting...
+            </p>
+
+        </form>
+
+
+        <!-- Login -->
+
+        <p>
+            Already an operator?
+            <a href="#">Log in</a>
+        </p>
+
+    </div>
+
+
+    <div class="success" id="success" hidden>
+
+        <p>// Handshake complete</p>
+
+        <p>
+            Operator
+            <span class="success-callsign" id="success-callsign"></span>
+            provisioned. Your account is ready.
+        </p>
+
+        <a href="#">
+            Continue to log in
+        </a>
+
+    </div>
+
+
+
+    <footer class="attribution">
+
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge"
+            target="_blank"
+            rel="noopener noreferrer">
+            Frontend Mentor
+        </a>.
+
+        Coded by
+        <a href="#">
+            Your Name
+        </a>.
+
+    </footer>
+
+    <script src="project.js"></script>
+
+</body>
+
+</html>

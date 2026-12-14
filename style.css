@@ -1,0 +1,894 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@800&display=swap');
+
+
+:root {
+    --neutral-950: hsl(214 37% 4%);
+    --neutral-900: hsl(210 39% 7%);
+    --neutral-800: hsl(211 30% 13%);
+    --neutral-700: hsl(211 22% 24%);
+    --neutral-600: hsl(210 18% 42%);
+    --neutral-500: hsl(211 14% 50%);
+    --neutral-400: hsl(211 13% 55%);
+    --neutral-300: hsl(211 18% 68%);
+    --neutral-100: hsl(208 49% 92%);
+    --neutral-50: hsl(204 60% 97%);
+
+    --lime-500: hsl(77 90% 59%);
+    --lime-700: hsl(77 67% 39%);
+
+    --red-400: hsl(4 100% 74%);
+    --amber-400: hsl(40 100% 65%);
+
+    --navy-950: hsl(214 60% 2%);
+
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'JetBrains Mono', monospace;
+}
+
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    width: min(100% - 80px, 1100px);
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(310px, 420px);
+    align-items: center;
+    gap: clamp(40px, 7vw, 100px);
+
+    padding: 55px 0 65px;
+
+    background-color: var(--neutral-950);
+
+    background-image:
+        linear-gradient(
+            120deg,
+            transparent 0%,
+            transparent 75%,
+            hsl(211 30% 13% / 0.25) 75.1%,
+            transparent 75.3%
+        );
+
+    color: var(--neutral-100);
+    font-family: var(--font-body);
+}
+
+input,
+button {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--lime-500);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   4. BRAND SECTION
+========================================= */
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.logo {
+    width: 145px;
+    margin-bottom: 58px;
+}
+
+/* Main headline */
+
+.brand h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 5vw, 72px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    max-width: 550px;
+    margin-bottom: 18px;
+}
+
+.brand h1::before {
+    content: '//';
+    color: var(--lime-500);
+    margin-right: 12px;
+}
+
+/* Subtitle */
+
+.brand > p {
+    order: 2;
+    font-size: 11px;
+    line-height: 24px;
+    letter-spacing: 0.16em;
+    color: var(--neutral-400);
+    text-transform: uppercase;
+    margin-bottom: 38px;
+}
+
+/* Position subtitle after heading */
+
+.brand h1 {
+    order: 1;
+}
+
+.logo {
+    order: 0;
+}
+
+
+/* =========================================
+   5. OPERATOR READOUT
+========================================= */
+
+.operator-readout {
+    order: 3;
+
+    width: 100%;
+    max-width: 520px;
+
+    border-top: 1px solid var(--neutral-700);
+    padding-top: 20px;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+}
+
+/* Operator title */
+
+.operator-readout h2 {
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--neutral-400);
+}
+
+/* Ready count */
+
+.count {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    color: var(--neutral-400);
+    text-align: right;
+}
+
+/* Callsign */
+
+.callsign {
+    grid-column: 1 / -1;
+
+    font-family: var(--font-heading);
+    font-size: 16px;
+    font-weight: 800;
+    text-transform: uppercase;
+
+    color: var(--neutral-300);
+
+    margin: 12px 0 16px;
+}
+
+/* Status list */
+
+.operator-readout ul {
+    grid-column: 1 / -1;
+    list-style: none;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.operator-readout li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-size: 10px;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+
+    color: var(--neutral-400);
+
+    background-image: linear-gradient(
+        to right,
+        var(--neutral-700) 50%,
+        transparent 50%
+    );
+
+    background-size: 5px 1px;
+    background-repeat: repeat-x;
+    background-position: center;
+}
+
+.operator-readout li span {
+    background-color: var(--neutral-950);
+    padding-left: 8px;
+    color: var(--neutral-400);
+}
+
+
+/* =========================================
+   6. FORM CONTAINER
+========================================= */
+
+.form {
+    position: relative;
+
+    width: 100%;
+    max-width: 420px;
+
+    justify-self: end;
+
+    background-color: var(--neutral-900);
+
+    border: 1px solid var(--neutral-700);
+
+    padding: clamp(24px, 3vw, 36px);
+}
+
+/* Lime top-left corner */
+
+.form::before {
+    content: '';
+    position: absolute;
+
+    top: -1px;
+    left: -1px;
+
+    width: 16px;
+    height: 16px;
+
+    border-top: 2px solid var(--lime-500);
+    border-left: 2px solid var(--lime-500);
+}
+
+/* Lime bottom-right corner */
+
+.form::after {
+    content: '';
+    position: absolute;
+
+    bottom: -1px;
+    right: -1px;
+
+    width: 16px;
+    height: 16px;
+
+    border-bottom: 2px solid var(--lime-500);
+    border-right: 2px solid var(--lime-500);
+}
+
+
+/* =========================================
+   7. FORM HEADER
+========================================= */
+
+.signup {
+    display: flex;
+    flex-direction: column;
+}
+
+/* New operator */
+
+.signup > p:first-child {
+    font-family: var(--font-body);
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    color: var(--neutral-100);
+
+    margin-bottom: 24px;
+}
+
+/* All fields required */
+
+.Desktop {
+    position: absolute;
+    top: 26px;
+    right: 28px;
+
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    color: var(--neutral-500);
+}
+
+.Mobile {
+    display: none;
+}
+
+
+/* =========================================
+   8. FORM LABELS
+========================================= */
+
+.form-label,
+.password-field label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    color: var(--neutral-300);
+
+    margin-bottom: 9px;
+}
+
+.form-label::before,
+.password-field label::before {
+    content: '>';
+    color: var(--lime-500);
+    margin-right: 8px;
+}
+
+
+/* =========================================
+   9. INPUT FIELDS
+========================================= */
+
+.signup > input,
+.password-field input,
+.confirm-field input {
+    width: 100%;
+    height: 36px;
+
+    padding: 0 12px;
+
+    background-color: var(--navy-950);
+
+    border: 1px solid var(--neutral-600);
+
+    border-radius: 0;
+
+    color: var(--neutral-100);
+
+    outline: none;
+
+    font-size: 11px;
+
+    margin-bottom: 8px;
+
+    transition: border-color 0.2s ease;
+}
+
+input::placeholder {
+    color: var(--neutral-500);
+}
+
+input:focus {
+    border-color: var(--lime-500);
+}
+
+input:focus-visible {
+    outline: 1px solid var(--lime-500);
+    outline-offset: 2px;
+}
+
+
+/* =========================================
+   10. FIELD INSTRUCTIONS
+========================================= */
+
+small {
+    font-size: 9px;
+    line-height: 16px;
+    color: var(--neutral-500);
+
+    margin-bottom: 16px;
+}
+
+
+/* =========================================
+   11. PASSWORD FIELD
+========================================= */
+
+.password-field,
+.confirm-field {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.password-field input,
+.confirm-field input {
+    padding-right: 38px;
+}
+
+/* Eye buttons */
+
+.password-field button,
+.confirm-field button {
+    position: absolute;
+
+    right: 10px;
+    bottom: 17px;
+
+    background: none;
+    border: none;
+
+    color: var(--neutral-400);
+
+    font-size: 12px;
+}
+
+.password-field button:hover,
+.confirm-field button:hover {
+    color: var(--lime-500);
+}
+
+
+/* =========================================
+   12. PASSWORD STRENGTH
+========================================= */
+
+.strength {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+
+    margin: -3px 0 8px;
+}
+
+.strength span {
+    height: 4px;
+
+    overflow: hidden;
+    font-size: 0;
+
+    background-color: var(--neutral-700);
+}
+.strength.weak span.active { background-color: var(--red-400); }
+.strength.fair span.active { background-color: var(--amber-400); }
+.strength.good span.active { background-color: var(--amber-400); }
+.strength.strong span.active { background-color: var(--lime-500); }
+
+/* =========================================
+   13. ERRORS
+========================================= */
+
+.error {
+    color: var(--red-400);
+    font-size: 10px;
+    line-height: 16px;
+    margin: 0 0 12px;
+}
+
+.error[hidden] {
+    display: none;
+}
+
+
+/* =========================================
+   14. TERMS
+========================================= */
+
+.terms-field {
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+.terms-field label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    font-size: 10px;
+    color: var(--neutral-300);
+
+    cursor: pointer;
+}
+
+.terms-field input[type="checkbox"] {
+    appearance: none;
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--neutral-600);
+    background-color: var(--navy-950);
+
+    cursor: pointer;
+}
+
+.terms-field input[type="checkbox"]:checked {
+    background-color: var(--lime-500);
+    border-color: var(--lime-500);
+
+    background-image: linear-gradient(
+        45deg,
+        transparent 45%,
+        var(--neutral-950) 45%,
+        var(--neutral-950) 55%,
+        transparent 55%
+    );
+}
+
+.terms-field input:focus-visible {
+    outline: 2px solid var(--lime-500);
+    outline-offset: 3px;
+}
+
+.terms-field label::first-letter {
+    color: var(--lime-500);
+}
+
+
+/* =========================================
+   15. TERMS LINKS
+========================================= */
+
+.terms-field label a {
+    color: var(--lime-500);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   16. SUBMIT BUTTON
+========================================= */
+
+button[type="submit"] {
+    width: 100%;
+    height: 40px;
+
+    background-color: var(--lime-500);
+
+    border: none;
+    border-radius: 0;
+
+    color: var(--neutral-950);
+
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+
+    transition: background-color 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--lime-700);
+}
+
+button[type="submit"]:focus-visible {
+    outline: 2px solid var(--neutral-100);
+    outline-offset: 3px;
+}
+
+button[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+
+/* =========================================
+   17. LOGIN TEXT
+========================================= */
+
+.form > p {
+    text-align: center;
+
+    font-size: 10px;
+    color: var(--neutral-400);
+
+    margin-top: 20px;
+}
+
+.form > p a {
+    color: var(--lime-500);
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   18. LOADING
+========================================= */
+
+#loading {
+    color: var(--lime-500);
+    letter-spacing: 0.1em;
+}
+
+
+/* =========================================
+   19. SUCCESS VIEW
+========================================= */
+
+.success {
+    width: 100%;
+    max-width: 420px;
+
+    justify-self: end;
+
+    background-color: var(--neutral-900);
+
+    border: 1px solid var(--lime-500);
+
+    padding: 36px;
+}
+
+.success > p:first-child {
+    color: var(--lime-500);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+
+    margin-bottom: 24px;
+}
+
+.success > p:nth-child(2) {
+    font-family: var(--font-heading);
+    font-size: 22px;
+    line-height: 1.5;
+
+    margin-bottom: 24px;
+}
+
+.success a {
+    font-size: 12px;
+}
+
+
+/* =========================================
+   20. FOOTER
+========================================= */
+
+.attribution {
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    font-size: 10px;
+    color: var(--neutral-500);
+}
+
+.attribution a {
+    color: var(--lime-500);
+}
+
+
+/* =========================================
+   21. TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    body {
+        width: min(100% - 64px, 650px);
+
+        grid-template-columns: 1fr;
+        gap: 40px;
+
+        padding: 45px 0;
+    }
+
+    .brand {
+        gap: 0;
+    }
+
+    .logo {
+        margin-bottom: 35px;
+    }
+
+    .brand h1 {
+        font-size: 40px;
+        line-height: 48px;
+    }
+
+    .brand > p {
+        margin-bottom: 28px;
+    }
+
+    .operator-readout {
+        max-width: 100%;
+    }
+
+    .form {
+        justify-self: stretch;
+        max-width: 100%;
+    }
+
+    .success {
+        justify-self: stretch;
+        max-width: 100%;
+    }
+
+    .attribution {
+        grid-column: 1;
+    }
+}
+
+
+/* =========================================
+   22. MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    body {
+        width: calc(100% - 40px);
+        gap: 32px;
+
+        padding: 30px 0;
+    }
+
+    .logo {
+        width: 130px;
+        margin-bottom: 30px;
+    }
+
+    .brand h1 {
+        font-size: 36px;
+        line-height: 40px;
+    }
+
+    .brand > p {
+        font-size: 9px;
+        margin-bottom: 25px;
+    }
+
+    .operator-readout {
+        padding-top: 16px;
+    }
+
+    .operator-readout h2,
+    .count {
+        font-size: 9px;
+    }
+
+    .callsign {
+        font-size: 14px;
+    }
+
+    .operator-readout ul {
+        gap: 10px;
+    }
+
+    .operator-readout li {
+        font-size: 9px;
+    }
+
+    .form {
+        padding: 26px 20px;
+    }
+
+    .Desktop {
+        display: none;
+    }
+
+    .Mobile {
+        display: block;
+
+        font-size: 9px;
+        color: var(--neutral-500);
+
+        margin-bottom: 24px;
+    }
+
+    .signup > p:first-child {
+        font-size: 11px;
+    }
+
+    .success {
+        padding: 26px 20px;
+    }
+
+    .attribution {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   23. SMALL MOBILE
+========================================= */
+
+@media (max-width: 375px) {
+
+    body {
+        width: calc(100% - 32px);
+    }
+
+    .brand h1 {
+        font-size: 32px;
+        line-height: 38px;
+    }
+
+    .form {
+        padding: 24px 16px;
+    }
+
+    .terms-field label {
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================
+   24. ACCESSIBILITY
+========================================= */
+
+[hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+
+}
+@media (max-width: 900px) {
+  /* existing rules stay... */
+
+  .operator-readout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .operator-readout ul {
+    display: none;
+  }
+
+  .count {
+    display: none; /* the "[0]/5 ready" counter probably doesn't fit this stripped-down view either — your call */
+  }
+}
+.status-pending {
+  color: var(--amber-400)!important;
+}
+
+.status-ok {
+  color: var(--lime-500)!important; /* or a true green if you prefer a different token */
+}
+
+.status-required {
+  color: var(--red-400) !important;
+}
+.operator-readout li span.status-pending {
+  color: var(--amber-400) !important;
+}
+
+.operator-readout li span.status-ok {
+  color: var(--lime-500)!important;
+}
+
+.operator-readout li span.status-required {
+  color: var(--red-400)!important;
+}
